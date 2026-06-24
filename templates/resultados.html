@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📊 Probabilidades del Mundial</h1>
+
+<!-- 🔍 BUSCADOR -->
+<input type="text" id="search" placeholder="🔍 Buscar equipo..." class="search-box">
+
+{% for equipo, prob in resultados.items() %}
+
+<div class="team">
+    <span>{{ equipo }}</span>
+
+    <div class="bar-container">
+        <div class="bar" style="width: {{ prob }}%"></div>
+    </div>
+
+    <b>{{ prob }}%</b>
+</div>
+
+{% endfor %}
+
+<a href="/">🔁 Simular otra vez</a>
+
+<script>
+document.getElementById("search").addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll(".team").forEach(el => {
+        el.style.display =
+            el.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+{% endblock %}

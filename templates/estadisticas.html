@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📊 Estadísticas del Mundial</h1>
+
+<div style="width: 100%; max-width: 900px; height: 450px; margin: auto;">
+    <canvas id="chart"></canvas>
+</div>
+
+<hr>
+
+<h2>📦 Historial de simulaciones</h2>
+
+{% for sim in historial %}
+
+<div class="card">
+
+    <h3>🏆 Simulación {{ loop.index }}</h3>
+
+    <h2>Campeón: {{ sim.campeon }}</h2>
+
+    <table class="ranking-table">
+
+        <tr>
+            <th>#</th>
+            <th>Equipo</th>
+            <th>%</th>
+        </tr>
+
+        {% for equipo, valor in sim.ranking.items() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ equipo }}</td>
+            <td>{{ valor }}%</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endfor %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const nombres = {{ nombres | tojson }};
+const valores = {{ valores | tojson }};
+
+const ctx = document.getElementById('chart').getContext('2d');
+
+const colores = nombres.map(() =>
+    `hsl(${Math.random() * 360}, 70%, 55%)`
+);
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: nombres,
+        datasets: [{
+            label: 'Probabilidad %',
+            data: valores,
+            backgroundColor: colores,
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+
+</script>
+
+{% endblock %}

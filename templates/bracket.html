@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>🏆 Bracket Mundial</h1>
+
+{% for ronda in rondas %}
+
+<h2>Ronda {{ loop.index }}</h2>
+
+<table class="ranking-table">
+
+    <tr>
+        <th>Equipo A</th>
+        <th>Goles</th>
+        <th></th>
+        <th>Goles</th>
+        <th>Equipo B</th>
+        <th>Ganador</th>
+    </tr>
+
+    {% for p in ronda %}
+    <tr>
+        <td class="{% if p.ganador == p.a %}win{% else %}lose{% endif %}">
+            {{ p.a }}
+        </td>
+
+        <td>{{ p.goles_a }}</td>
+        <td>🆚</td>
+        <td>{{ p.goles_b }}</td>
+
+        <td class="{% if p.ganador == p.b %}win{% else %}lose{% endif %}">
+            {{ p.b }}
+        </td>
+
+        <td><b>🏆 {{ p.ganador }}</b></td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+{% endfor %}
+
+{% endblock %}

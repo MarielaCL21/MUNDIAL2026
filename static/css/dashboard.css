@@ -1,0 +1,148 @@
+/* =========================
+   BASE
+========================= */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+.container {
+    display: flex;
+}
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #111827;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    color: #22c55e;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #22c55e;
+    transform: translateX(5px);
+}
+/* =========================
+   CONTENIDO
+========================= */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* =========================
+   RESULTADOS / BARRAS
+========================= */
+.team {
+    margin: 12px 0;
+}
+
+.bar-container {
+    width: 100%;
+    background: #1f2937;
+    height: 18px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 18px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #22c55e, #3b82f6, #f59e0b);
+    transition: width 0.8s ease-in-out;
+}
+
+/* hover sin romper animación */
+.bar:hover {
+    filter: brightness(1.2);
+}
+.card {
+    background: #111827;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+.win {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.lose {
+    color: #9ca3af;
+}
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #1f2937;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ranking-table th,
+.ranking-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+.ranking-table th {
+    background: #111827;
+    color: #22c55e;
+}
+
+/* top 3 SOLO dentro de ranking */
+.ranking-table .top1 {
+    background: linear-gradient(90deg, gold, #b8860b);
+    color: black;
+    font-weight: bold;
+}
+
+.ranking-table .top2 {
+    background: #c0c0c0;
+    color: black;
+}
+
+.ranking-table .top3 {
+    background: #cd7f32;
+    color: black;
+}
+.champion {
+    margin-top: 20px;
+    background: linear-gradient(90deg, #1f2937, #111827);
+    border: 2px solid gold;
+    text-align: center;
+}
+
+.champion h1 {
+    color: gold;
+    font-size: 32px;
+}
+.search-box {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #1f2937;
+    color: white;
+}
+

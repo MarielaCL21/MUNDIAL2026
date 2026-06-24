@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>🏆 Ranking Mundial (Elo)</h1>
+
+<table class="ranking-table">
+    <thead>
+        <tr>
+            <th>Pos</th>
+            <th>Equipo</th>
+            <th>Elo</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for equipo, elo in ranking %}
+
+        <tr class="
+            {% if loop.index == 1 %}top1{% endif %}
+            {% if loop.index == 2 %}top2{% endif %}
+            {% if loop.index == 3 %}top3{% endif %}
+        ">
+            <td>{{ loop.index }}</td>
+            <td>{{ equipo }}</td>
+            <td>{{ elo }}</td>
+        </tr>
+
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+ <!-- dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>🏆 Mundial 2026 Predictor</h1>
+
+    <form action="/simular" method="POST">
+
+        <label>Simulaciones</label>
+        <input type="number" name="iteraciones" value="1000">
+
+        <label>Factor de sorpresa</label>
+        <input type="range" name="sorpresa" min="0" max="100" value="50">
+
+        <button type="submit">SIMULAR</button>
+
+    </form>
+
+</div>
+<div class="card champion">
+    <h2>🏆 Último campeón</h2>
+    <h1>{{ campeon }}</h1>
+</div>
+{% endblock %}
